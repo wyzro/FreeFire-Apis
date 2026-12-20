@@ -1,6 +1,6 @@
 {
   "name": "@wyzro/freefire-apis",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "description": "TypeScript/Node.js library for Free Fire player data (search, profile, stats, items, likes) via Garena MajorLogin + Protobuf, with AI tool calling for LLMs. OB56-ready with live version discovery.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

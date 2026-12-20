@@ -1,4 +1,4 @@
-# LLM Context for @wyzro/freefire-apis (v3.2.0, verified 20 December 2026, default OB56)
+# LLM Context for @wyzro/freefire-apis (v3.2.1, verified 20 December 2026, default OB56)
 
 ## Library Overview
 TypeScript/Node.js library (ESM + CJS) to interact with the Free Fire mobile game API using Protobuf + AES encryption. Install: `npm install @wyzro/freefire-apis`. The package bundles NO guest accounts: call `await api.login(uid, password)` with your own guest credential first. Repo clones can use a local `config/credentials/{region}.yaml` pool (random login skips banned accounts).

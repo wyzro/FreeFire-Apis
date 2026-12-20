@@ -1,7 +1,7 @@
 # Full Testing
 
 **Date:** 20 December 2026
-**Version:** `v3.2.0` (npm `@wyzro/freefire-apis`)
+**Version:** `v3.2.1` (npm `@wyzro/freefire-apis`)
 **Default OB:** `OB56` (live-discovered, `config/settings.yaml` fallback)
 
 | Check | Status |

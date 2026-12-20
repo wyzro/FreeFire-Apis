@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/wyzro/FreeFire-Apis/main/assets/banner.webp" width="100%" alt="freefire-apis" />
 </div>
 
-# FreeFire Apis `v3.2.0`
+# FreeFire Apis `v3.2.1`
 
 [![npm](https://img.shields.io/npm/v/%40wyzro%2Ffreefire-apis)](https://www.npmjs.com/package/@wyzro/freefire-apis)
 [![license](https://img.shields.io/badge/license-GPL--3.0-blue)](./LICENSE)
