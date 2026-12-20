@@ -1,0 +1,157 @@
+import fs from 'fs';
+import yaml from 'js-yaml';
+import type { AEConfig, HeadersConfig, URLSConfig, GarenaClientConfig, Settings } from '@/types';
+import { resolveProjectFile } from './resolve-path';
+
+function loadYamlFile(filePath: string): Record<string, string> {
+  try {
+    const yamlRaw = fs.readFileSync(filePath, 'utf8');
+    return yaml.load(yamlRaw) as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+
+function readConfigValue(config: Record<string, string>, key: string, fallback?: string): string {
+  const value = config[key];
+  if (value === undefined || value === null || value === '') {
+    if (fallback !== undefined) return fallback;
+    throw new Error(`Missing required setting in config/settings.yaml: ${key}`);
+  }
+  return String(value);
+}
+
+function requireConfigValue(config: Record<string, string>, key: string): string {
+  return readConfigValue(config, key);
+}
+
+function loadSettings(): Settings {
+  const parsed = loadYamlFile(resolveProjectFile('config/settings.yaml'));
+
+  return {
+    AE: {
+      MAIN_KEY: Buffer.from(requireConfigValue(parsed, 'AE_MAIN_KEY'), 'binary'),
+      MAIN_IV: Buffer.from(requireConfigValue(parsed, 'AE_MAIN_IV'), 'binary')
+    },
+    HEADERS: {
+      COMMON: {
+        'User-Agent': requireConfigValue(parsed, 'HEADERS_COMMON_USER_AGENT'),
+        'Connection': requireConfigValue(parsed, 'HEADERS_COMMON_CONNECTION'),
+        'Accept-Encoding': requireConfigValue(parsed, 'HEADERS_COMMON_ACCEPT_ENCODING'),
+        'Expect': requireConfigValue(parsed, 'HEADERS_COMMON_EXPECT'),
+        'X-Unity-Version': requireConfigValue(parsed, 'HEADERS_COMMON_X_UNITY_VERSION'),
+        'X-GA': requireConfigValue(parsed, 'HEADERS_COMMON_X_GA'),
+        'ReleaseVersion': requireConfigValue(parsed, 'HEADERS_COMMON_RELEASE_VERSION'),
+        'Content-Type': requireConfigValue(parsed, 'HEADERS_COMMON_CONTENT_TYPE')
+      },
+      GARENA_AUTH: {
+        'User-Agent': requireConfigValue(parsed, 'HEADERS_GARENA_AUTH_USER_AGENT'),
+        'Connection': requireConfigValue(parsed, 'HEADERS_GARENA_AUTH_CONNECTION'),
+        'Accept-Encoding': requireConfigValue(parsed, 'HEADERS_GARENA_AUTH_ACCEPT_ENCODING')
+      }
+    },
+    URLS: {
+      GARENA_TOKEN: requireConfigValue(parsed, 'URL_GARENA_TOKEN'),
+      GUEST_REGISTER: requireConfigValue(parsed, 'URL_GUEST_REGISTER'),
+      MAJOR_LOGIN: requireConfigValue(parsed, 'URL_MAJOR_LOGIN'),
+      MAJOR_REGISTER: requireConfigValue(parsed, 'URL_MAJOR_REGISTER'),
+      SEARCH: (serverUrl: string) => `${serverUrl}${requireConfigValue(parsed, 'URL_PATH_SEARCH')}`,
+      PERSONAL_SHOW: (serverUrl: string) => `${serverUrl}${requireConfigValue(parsed, 'URL_PATH_PERSONAL_SHOW')}`,
+      PLAYER_STATS: (serverUrl: string) => `${serverUrl}${requireConfigValue(parsed, 'URL_PATH_PLAYER_STATS')}`,
+      PLAYER_CS_STATS: (serverUrl: string) => `${serverUrl}${requireConfigValue(parsed, 'URL_PATH_PLAYER_CS_STATS')}`
+    },
+    GARENA_CLIENT: {
+      CLIENT_ID: requireConfigValue(parsed, 'GARENA_CLIENT_ID'),
+      CLIENT_SECRET: requireConfigValue(parsed, 'GARENA_CLIENT_SECRET')
+    }
+  };
+}
+
+const settings = loadSettings();
+const rawSettings = loadYamlFile(resolveProjectFile('config/settings.yaml'));
+const paths = settings.URLS;
+
+export const AE: AEConfig = settings.AE;
+export const HEADERS: HeadersConfig = settings.HEADERS;
+export const URLS: URLSConfig = {
+  GARENA_TOKEN: paths.GARENA_TOKEN,
+  GUEST_REGISTER: paths.GUEST_REGISTER,
+  MAJOR_LOGIN: paths.MAJOR_LOGIN,
+  MAJOR_REGISTER: paths.MAJOR_REGISTER,
+  SEARCH: paths.SEARCH,
+  PERSONAL_SHOW: paths.PERSONAL_SHOW,
+  PLAYER_STATS: paths.PLAYER_STATS,
+  PLAYER_CS_STATS: paths.PLAYER_CS_STATS
+};
+export const GARENA_CLIENT: GarenaClientConfig = settings.GARENA_CLIENT;
+
+/** Game client version matching the default OB (e.g. "1.135.4" for OB56). */
+export const CLIENT_VERSION: string = readConfigValue(rawSettings, 'CLIENT_VERSION', '1.135.4');
+/** Game client version code sent as MajorLogin field 83. */
+export const CLIENT_VERSION_CODE: string = readConfigValue(rawSettings, 'CLIENT_VERSION_CODE', '2019121503');
+/**
+ * MajorLogin secure token (protobuf field 94), required since OB55.
+ * Rotates with OB updates; override via FF_LOGIN_SECURE_TOKEN env without a code change.
+ */
+export const LOGIN_SECURE_TOKEN: string =
+  (typeof process !== 'undefined' && process.env?.FF_LOGIN_SECURE_TOKEN) ||
+  readConfigValue(rawSettings, 'LOGIN_SECURE_TOKEN', '');
+/** Live version discovery endpoint (current OB, client version, MajorLogin host). */
+export const VERSION_INFO_URL: string = readConfigValue(
+  rawSettings,
+  'URL_VERSION_INFO',
+  'https://version.ggwhitehawk.com/live/ver.php'
+);
+
+/**
+ * Default OB version from `config/settings.yaml` (`HEADERS_COMMON_RELEASE_VERSION`).
+ * Example: "OB56"
+ */
+export const DEFAULT_OB_VERSION: string = settings.HEADERS.COMMON['ReleaseVersion'];
+
+/**
+ * Normalize user-supplied OB version.
+ * Accepts "OB54", "ob54", "54" -> returns "OB54".
+ * Returns null for empty/invalid input (caller falls back to default).
+ */
+export function normalizeObVersion(input?: string | number | null): string | null {
+  if (input === undefined || input === null) return null;
+  const raw = String(input).trim();
+  if (!raw) return null;
+  const upper = raw.toUpperCase();
+  const digits = upper.startsWith('OB') ? upper.slice(2) : upper;
+  if (!/^\d+$/.test(digits)) return null;
+  return `OB${digits}`;
+}
+
+/**
+ * Resolve effective OB version with priority:
+ * request override > instance override > env (FF_OB_VERSION / FFAPIS_OB_VERSION / FFAPIS_OB) > settings.yaml default.
+ */
+export function resolveObVersion(requestOb?: string | number | null, instanceOb?: string | number | null): string {
+  const fromRequest = normalizeObVersion(requestOb);
+  if (fromRequest) return fromRequest;
+  const fromInstance = normalizeObVersion(instanceOb);
+  if (fromInstance) return fromInstance;
+  const fromEnv =
+    (typeof process !== 'undefined' && process.env
+      ? normalizeObVersion(process.env.FF_OB_VERSION) ||
+        normalizeObVersion(process.env.FFAPIS_OB_VERSION) ||
+        normalizeObVersion(process.env.FFAPIS_OB)
+      : null) || null;
+  if (fromEnv) return fromEnv;
+  return DEFAULT_OB_VERSION;
+}
+
+/**
+ * Build COMMON headers with a specific OB version.
+ * Does not mutate global HEADERS — safe for per-request override.
+ */
+export function getCommonHeaders(obVersion?: string | number | null, instanceOb?: string | number | null): Record<string, string> {
+  return {
+    ...HEADERS.COMMON,
+    ReleaseVersion: resolveObVersion(obVersion, instanceOb),
+    // Request timestamp header required by the OB55+ login/game servers.
+    'X-GA-SV': String(Math.floor(Date.now() / 1000)),
+  };
+}

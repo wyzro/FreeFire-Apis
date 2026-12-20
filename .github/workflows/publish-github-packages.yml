@@ -1,0 +1,35 @@
+name: Publish to GitHub Packages
+
+# Publishes @wyzro/freefire-apis to GitHub Packages using the built-in
+# GITHUB_TOKEN. No npm account and no stored secret required.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: '@wyzro'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - name: Offline tests
+        run: |
+          npm run test:imports
+          npm run test:ob
+      - name: Scope package name for GitHub Packages
+        run: npm pkg set name=@wyzro/freefire-apis
+      - name: Publish
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

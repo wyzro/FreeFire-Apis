@@ -1,0 +1,91 @@
+{
+  "name": "@wyzro/freefire-apis",
+  "version": "3.1.0",
+  "description": "TypeScript/Node.js library for Free Fire player data (search, profile, stats, items, likes) via Garena MajorLogin + Protobuf, with AI tool calling for LLMs. OB56-ready with live version discovery.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./types": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/types/index.mjs",
+      "require": "./dist/types/index.js"
+    }
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.mjs",
+    "dist/*.d.ts",
+    "dist/*.d.mts",
+    "dist/types/**",
+    "proto/**",
+    "config/settings.yaml",
+    "data/**"
+  ],
+  "scripts": {
+    "build": "tsc && tsc-alias -p tsconfig.json && tsup src/index.ts src/types/index.ts --format cjs,esm --dts --shims",
+    "dev": "tsup src/index.ts src/types/index.ts --format cjs,esm --dts --shims --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node dist/test/all.js",
+    "test:login": "node dist/test/login.js",
+    "test:register": "node dist/test/register.js",
+    "test:search": "node dist/test/search.js",
+    "test:profile": "node dist/test/profile.js",
+    "test:stats": "node dist/test/stats.js",
+    "test:items": "node dist/test/items.js",
+    "test:like": "node dist/test/like.js",
+    "test:imports": "node test/imports.mjs",
+    "test:ob": "node dist/test/ob-version.js",
+    "test:ob:live": "node dist/test/ob-version.js --live",
+    "test:groq-ai": "node dist/test/groq-ai-tool-calling.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "freefire",
+    "checker",
+    "game-api",
+    "player-stats",
+    "ff",
+    "freefire-api",
+    "garena-freefire",
+    "player-info",
+    "stats-checker",
+    "game-data",
+    "sdk",
+    "wrapper",
+    "nodejs",
+    "typescript"
+  ],
+  "author": "wyzro (https://github.com/wyzro)",
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wyzro/FreeFire-Apis.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wyzro/FreeFire-Apis/issues"
+  },
+  "homepage": "https://github.com/wyzro/FreeFire-Apis#readme",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "js-yaml": "^4.1.0",
+    "protobufjs": "^7.2.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.0",
+    "@types/node": "^20.0.0",
+    "tsc-alias": "^1.8.17",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
