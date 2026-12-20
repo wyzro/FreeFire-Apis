@@ -20,7 +20,7 @@ import { getErrorMessage } from '@/types';
  * ({ openid, logintoken, platform }) with HTTP 400. A working login now needs:
  *  - the rotated AES key/IV (config/settings.yaml),
  *  - a full device-profile protobuf payload including the secure token
- *    (field 94, `LOGIN_SECURE_TOKEN` in settings.yaml — rotates per OB),
+ *    (field 94, `LOGIN_SECURE_TOKEN` in settings.yaml: rotates per OB),
  *  - UnityPlayer headers with the `X-GA-SV` timestamp,
  *  - the current MajorLogin host / client version, discovered live from
  *    the version endpoint (falling back to settings.yaml values),
@@ -256,7 +256,7 @@ function buildLoginPayload(
     88: 4,
     92: 10247,
     93: '3rd_party',
-    94: LOGIN_SECURE_TOKEN, // secure token — required since OB55, rotates per OB
+    94: LOGIN_SECURE_TOKEN, // secure token: required since OB55, rotates per OB
     95: 2000000,
     96: '{"cur_rate":[30,45,60],"support_etc2":false}',
     97: 1,

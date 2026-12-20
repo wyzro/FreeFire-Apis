@@ -23,7 +23,7 @@ interface StreamToolCallDelta {
 
 const SYSTEM_PROMPT = `You are a helpful Free Fire game assistant. You have access to tools that can search players, get profiles, stats, items, send likes, and register accounts.
 When a user asks about a player, ALWAYS use the search_player tool first to find the player's account ID, then use get_player_profile or get_player_stats to retrieve details.
-Do not make up data — always call the tools to get real information.`;
+Do not make up data: always call the tools to get real information.`;
 
 async function chat(messages: ChatMessage[], round = 0): Promise<void> {
   if (round >= 5) {

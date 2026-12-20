@@ -35,7 +35,7 @@ export class FreeFireAPI {
    * @param region - Optional region code (e.g., 'IND', 'BR') to scope credential lookup.
    * @param options - Optional instance options or OB string. Example: `new FreeFireAPI(null, { obVersion: 'OB55' })`
    *   or `new FreeFireAPI('IND', 'OB55')`. When omitted, OB falls back to `config/settings.yaml` (or `FF_OB_VERSION` env).
-   *   Per-request `obVersion` param always wins over this instance value — useful when the bundled
+   *   Per-request `obVersion` param always wins over this instance value: useful when the bundled
    *   library is outdated but you already know the newest OB.
    */
   constructor(region: string | null = null, options?: FreeFireAPIOptions | string | null) {

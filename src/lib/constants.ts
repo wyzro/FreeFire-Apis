@@ -145,7 +145,7 @@ export function resolveObVersion(requestOb?: string | number | null, instanceOb?
 
 /**
  * Build COMMON headers with a specific OB version.
- * Does not mutate global HEADERS — safe for per-request override.
+ * Does not mutate global HEADERS: safe for per-request override.
  */
 export function getCommonHeaders(obVersion?: string | number | null, instanceOb?: string | number | null): Record<string, string> {
   return {

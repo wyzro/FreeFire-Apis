@@ -87,7 +87,7 @@ async function main(): Promise<void> {
   assert('AI handler unknown tool error', unknown.content.includes('Unknown tool'));
 
   // 8. Signature check: per-request param exists (call with dry-run invalid keyword to prove param is accepted, not ignored)
-  // searchAccount('ab') should throw length error BEFORE network, even with obVersion — proves param plumbing doesn't break validation.
+  // searchAccount('ab') should throw length error BEFORE network, even with obVersion: proves param plumbing doesn't break validation.
   try {
     await apiInst.searchAccount('ab', 'OB55');
     assert('search validation with obVersion', false, 'should have thrown');
