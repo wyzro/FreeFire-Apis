@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/wyzro/FreeFire-Apis/main/assets/banner.webp" width="100%" alt="freefire-apis" />
 </div>
 
-# FreeFire Apis `v3.1.0`
+# FreeFire Apis `v3.2.0`
 
 [![npm](https://img.shields.io/npm/v/%40wyzro%2Ffreefire-apis)](https://www.npmjs.com/package/@wyzro/freefire-apis)
 [![license](https://img.shields.io/badge/license-GPL--3.0-blue)](./LICENSE)
@@ -50,7 +50,7 @@ Priority: **request > instance > env > `config/settings.yaml`**. Details: [`./do
 | [`./docs/configuration.md`](./docs/configuration.md) | OB override, `settings.yaml`, credentials, regions |
 | [`./docs/troubleshooting.md`](./docs/troubleshooting.md) | Common errors, OB updates, debug tips |
 | [`./docs/full_testing.md`](./docs/full_testing.md) | Full test logs with raw output |
-| [`./docs/publishing.md`](./docs/publishing.md) | Releases via GitHub Packages (no npm account) |
+| [`./docs/publishing.md`](./docs/publishing.md) | Publishing to npm |
 | [`./llms.txt`](./llms.txt) | Full context dump for LLM vibecoding |
 | [`./CONTRIBUTING.md`](./CONTRIBUTING.md) | Conventional Commits requirement |
 

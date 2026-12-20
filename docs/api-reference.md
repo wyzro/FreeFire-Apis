@@ -1,4 +1,4 @@
-# API Reference — `v3.1.0`
+# API Reference — `v3.2.0`
 
 > Every method below accepts an optional `obVersion` (`'OB56'`, `'55'`, or `{ obVersion: 'OB56' }`).
 > Priority: request > instance > env (`FF_OB_VERSION`) > `config/settings.yaml`.
