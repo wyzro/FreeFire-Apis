@@ -85,8 +85,8 @@ export const URLS: URLSConfig = {
 };
 export const GARENA_CLIENT: GarenaClientConfig = settings.GARENA_CLIENT;
 
-/** Game client version matching the default OB (e.g. "1.135.4" for OB56). */
-export const CLIENT_VERSION: string = readConfigValue(rawSettings, 'CLIENT_VERSION', '1.135.4');
+/** Game client version matching the default OB (e.g. "1.135.8" for OB56). */
+export const CLIENT_VERSION: string = readConfigValue(rawSettings, 'CLIENT_VERSION', '1.135.8');
 /** Game client version code sent as MajorLogin field 83. */
 export const CLIENT_VERSION_CODE: string = readConfigValue(rawSettings, 'CLIENT_VERSION_CODE', '2019121503');
 /**

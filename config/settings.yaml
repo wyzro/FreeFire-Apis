@@ -29,7 +29,7 @@ GARENA_CLIENT_SECRET: "2ee44819e9b4598845141067b281621874d0d5d7af9d8f7e00c1e5471
 
 # OB56 client identity (update together with AE key/IV + LOGIN_SECURE_TOKEN on OB bumps;
 # live values are also discovered from URL_VERSION_INFO at login time)
-CLIENT_VERSION: "1.135.4"
+CLIENT_VERSION: "1.135.8"
 CLIENT_VERSION_CODE: "2019121503"
 LOGIN_SECURE_TOKEN: "KqsHTwiTohVhL9t8dpkxEb+jnDYS4XLx3F617IpTZGMdiHOry35g2vDq4qeKEYV2tvoXWzkaKK46MPd0Zxrs7OgDN9vPvi4c64TQffvaCBIFBMOH"
 URL_VERSION_INFO: "https://version.ggwhitehawk.com/live/ver.php"

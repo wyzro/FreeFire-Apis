@@ -58,11 +58,12 @@ const items = await api.getPlayerItems('7512027025');
 
 ### `register(region, nickname?, obVersion?)`
 
-Creates a new guest account and returns its credentials.
+Creates a new guest account and returns its credentials. Log in and store pool entries with `passwordHash`, not the raw `password`. The server assigns the account region from your connection, so it may differ from the region you pass.
 
 ```ts
 const acc = await api.register('IND');
 // { uid, password, passwordHash, region, nickname }
+await api.login(acc.uid, acc.passwordHash);
 ```
 
 ## LikeAPI
@@ -106,7 +107,7 @@ Returns the live OB, client version, and login host. Results are cached for 10 m
 import { fetchVersionInfo } from '@wyzro/freefire-apis';
 
 const info = await fetchVersionInfo();
-// { releaseVersion: 'OB56', clientVersion: '1.135.4', majorLoginUrl: 'https://.../MajorLogin' }
+// { releaseVersion: 'OB56', clientVersion: '1.135.8', majorLoginUrl: 'https://.../MajorLogin' }
 ```
 
 ### `BannedAccountError`

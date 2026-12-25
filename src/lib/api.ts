@@ -467,6 +467,15 @@ export class FreeFireAPI {
 
   private async _majorRegister(nickname: string, accessToken: string, openId: string, region: string, obVersion?: ObVersionParam): Promise<{ success: boolean; error?: string }> {
     const encryptedOpenId = this._xorEncryptOpenId(openId);
+    const version = await fetchVersionInfo(parseObArg(obVersion) || this.obVersion);
+    // Field 15 is a language code, not the region: the account region is
+    // assigned by the server. Fields 20-22 (client version, flag, client
+    // detail blob) are required since OB56; without them the endpoint
+    // answers 400 BR_AUTH_REGISTER_DATA_INVALID.
+    const langByRegion: Record<string, string> = {
+      IND: 'hi', SG: 'en', US: 'en', NA: 'en', BR: 'pt', RU: 'ru', CIS: 'ru',
+      TH: 'th', VN: 'vi', TW: 'zh', ME: 'ar', BD: 'bn', ID: 'id', PK: 'ur',
+    };
     const payload: Record<number, number | string | Buffer> = {
       1: nickname,
       2: accessToken,
@@ -476,14 +485,16 @@ export class FreeFireAPI {
       7: 1,
       13: 1,
       14: encryptedOpenId,
-      15: region,
-      16: 1
+      15: langByRegion[region.toUpperCase()] || 'en',
+      16: 2,
+      20: version.clientVersion,
+      21: 1,
+      22: crypto.randomBytes(673)
     };
 
     const protoBytes = this._manualProtobufEncode(payload);
     const { encrypt } = await import('./crypto');
     const encryptedBody = encrypt(protoBytes);
-    const version = await fetchVersionInfo(parseObArg(obVersion) || this.obVersion);
     const registerUrl = version.majorLoginUrl.replace(/\/MajorLogin$/, '/MajorRegister');
     const headers = getCommonHeaders(version.releaseVersion);
 
@@ -505,7 +516,8 @@ export class FreeFireAPI {
       let errorDetail = `HTTP ${response.status}`;
       try {
         if (Buffer.isBuffer(response.data)) {
-          errorDetail += ` | Response: ${response.data.toString('hex').substring(0, 100)}`;
+          const text = response.data.toString('utf8').replace(/[^\x20-\x7e]/g, '').trim();
+          if (text) errorDetail += ` | ${text.substring(0, 100)}`;
         }
       } catch {
         // ignore

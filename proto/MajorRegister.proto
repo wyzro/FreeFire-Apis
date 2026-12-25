@@ -9,8 +9,11 @@ message request {
     int32 field_7 = 7;
     int32 field_13 = 13;
     bytes field_14 = 14;
-    string region = 15;
+    string lang = 15;
     int32 field_16 = 16;
+    string client_version = 20;
+    int32 field_21 = 21;
+    bytes client_detail = 22;
 }
 
 message response {
