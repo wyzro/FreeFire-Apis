@@ -16,7 +16,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     # Matches the environment name set on the npm trusted publisher.
-    environment: wyzro
+    environment: trust publish
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
