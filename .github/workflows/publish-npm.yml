@@ -20,7 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
+          # No registry-url here: it makes setup-node inject a placeholder
+          # NODE_AUTH_TOKEN, and npm then skips the OIDC token exchange.
       - name: Update npm for trusted publishing
         run: npm install -g npm@latest
       - run: npm ci
