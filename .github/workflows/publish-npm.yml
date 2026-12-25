@@ -31,4 +31,4 @@ jobs:
           npm run test:imports
           npm run test:ob
       - name: Publish
-        run: npm publish --loglevel verbose
+        run: npm publish
