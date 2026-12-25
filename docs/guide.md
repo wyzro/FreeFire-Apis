@@ -19,7 +19,7 @@ If you run from a clone of this repo, you can keep a pool of accounts in `config
 
 ## Regions
 
-Supported regions: `IND`, `SG`, `BR`, `US`, `RU`, `TH`, `VN`, `TW`, `ME`, `CIS`, `BD`. Guest registration is not available for ID and PK.
+Supported regions: `IND`, `SG`, `ID`, `BR`, `US`, `RU`, `TH`, `VN`, `TW`, `ME`, `CIS`, `BD`. A new guest account's region is assigned by the server from your connection, so `register('ID')` only produces an ID account when you run it from an Indonesian connection.
 
 ## Configuration
 
